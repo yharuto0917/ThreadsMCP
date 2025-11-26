@@ -15,9 +15,13 @@ server.registerTool(
         description: "Get user info"
     },
     async () => {
-        const result = await Get_UserInfo();
-        const text = JSON.stringify(result, null, 2);
-        return { content: [{ type: "text" as const, text: text }] };
+        try{
+            const result = await Get_UserInfo();
+            const text_result = JSON.stringify(result, null, 2);
+            return { content: [{ type: "text" as const, text: text_result }] };
+        } catch (error) {
+            return { content: [{ type: "text" as const, text: `Error: ${error}` }] };
+        }
     }
 );
 
