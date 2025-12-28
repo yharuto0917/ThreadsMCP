@@ -3,5 +3,15 @@ export interface PostContainerResponse {
 }
 
 export interface PostPublishResponse {
-    id: string; // Threads Media ID
+    id: string | null; // Threads Media ID
+}
+
+export interface PostResultSuccess extends PostPublishResponse{
+    status: "success";
+    id: string;
+}
+
+export interface PostResultError {
+    status: "failed";
+    error: string; // Error message
 }
